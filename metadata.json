@@ -1,0 +1,7 @@
+{
+  "name": "pH-Calib Pro 20jan_18h",
+  "description": "Smart application for automated pH analyzer verification and calibration reporting with AI-driven validation and analytics.",
+  "requestFramePermissions": [
+    "camera"
+  ]
+}

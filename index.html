@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Anglo American | pH-Calib Pro</title>
+    
+    <!-- PWA Meta Tags -->
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="pH-Calib">
+    <link rel="apple-touch-icon" href="https://cdn-icons-png.flaticon.com/512/3022/3022410.png">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#121d28">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js" integrity="sha512-GsLlZN/3F2ErC5ifS5QtgpiJtWd43JWSuIgh7mbzZ8zBps+dvLusV+eNQATqgA/HdeKFVgA5v3S/cIrLF7QnIg==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+      @page {
+        size: A4;
+        margin: 0;
+      }
+      
+      /* Default State: Screen */
+      .print-layer {
+        display: none;
+      }
+
+      /* Print State (Native Browser Print) */
+      @media print {
+        html, body {
+          margin: 0 !important; 
+          padding: 0 !important;
+          background: white !important;
+          height: 100%;
+          overflow: visible !important;
+          -webkit-print-color-adjust: exact;
+          print-color-adjust: exact;
+        }
+        .app-ui-layer { display: none !important; }
+        .print-layer {
+          display: block !important;
+          position: static !important;
+          width: 100%;
+          margin: 0;
+          padding: 0;
+          background: white;
+          z-index: 9999;
+        }
+        #root { display: block !important; }
+      }
+      
+      /* Visual Preview Class */
+      .paper-a4 {
+        width: 210mm;
+        height: 296mm; /* Visual preview height */
+        margin: 0 auto;
+        background: white;
+        box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        position: relative;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+      }
+
+      /* 
+         PDF Generation Source - Layering Strategy
+         Moved to absolute coordinates far off-screen to avoid showing on overscroll
+      */
+      .pdf-export-source {
+        position: absolute;
+        left: -10000px;
+        top: -10000px;
+        width: 210mm;
+        height: 297mm; /* Exact A4 height */
+        background: white;
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+        pointer-events: none;
+        visibility: visible;
+      }
+
+      body {
+        -webkit-tap-highlight-color: transparent;
+        overscroll-behavior-y: contain;
+        overflow-x: hidden;
+        background-color: #121d28; /* Match theme to hide bounce area */
+      }
+
+      .animate-fadeIn {
+        animation: fadeIn 0.3s ease-out forwards;
+      }
+      @keyframes fadeIn {
+        from { opacity: 0; transform: scale(0.98); }
+        to { opacity: 1; transform: scale(1); }
+      }
+    </style>
+<script type="importmap">
+{
+  "imports": {
+    "react/": "https://esm.sh/react@^19.2.3/",
+    "react": "https://esm.sh/react@^19.2.3",
+    "react-dom/": "https://esm.sh/react-dom@^19.2.3/",
+    "@google/genai": "https://esm.sh/@google/genai@^1.37.0",
+    "vite": "https://esm.sh/vite@^7.3.1",
+    "@vitejs/plugin-react": "https://esm.sh/@vitejs/plugin-react@^5.1.2",
+    "@supabase/supabase-js": "https://esm.sh/@supabase/supabase-js@^2.91.0"
+  }
+}
+</script>
+<link rel="stylesheet" href="/index.css">
+</head>
+<body class="text-gray-900 font-sans">
+    <div id="root"></div>
+    <script type="module" src="/index.tsx"></script>
+</body>
+</html>
